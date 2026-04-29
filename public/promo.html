@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masjid Digital Dashboard — Sistem Informasi Masjid GRATIS</title>
+<meta name="description" content="Aplikasi digital masjid gratis untuk TV Display, Website Landing Page, dan Admin Panel. Cocok untuk semua masjid di Indonesia.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1e293b;background:#f8fafc;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* ===== NAVBAR ===== */
+.nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);box-shadow:0 1px 3px rgba(0,0,0,0.06);transition:box-shadow .3s}
+.nav-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;color:#0f766e}
+.nav-brand span{font-size:1.4rem}
+.nav-links{display:flex;gap:28px;font-size:.85rem;font-weight:600;color:#64748b}
+.nav-links a:hover{color:#0f766e}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:10px;font-weight:700;font-size:.82rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(15,118,110,0.3)}
+
+/* ===== HERO ===== */
+.hero{padding:120px 24px 60px;background:linear-gradient(160deg,#042f2e 0%,#0f766e 50%,#115e59 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23fff' stroke-width='0.3' opacity='0.05'/%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:2px;color:#99f6e4;margin-bottom:20px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.15;max-width:700px;margin:0 auto 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1rem;color:#a7f3d0;max-width:520px;margin:0 auto 30px;line-height:1.7;font-weight:500}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:14px 32px;border-radius:12px;font-weight:800;font-size:.9rem;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:#fff;color:#0f766e}
+.btn-primary:hover{background:#f0fdfa;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.25)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+.hero-arabic{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;color:#5eead4;margin-top:40px;opacity:.5}
+
+/* ===== SECTIONS ===== */
+section{padding:80px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{font-size:.7rem;font-weight:800;letter-spacing:3px;color:#0d9488;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#0f172a;margin-bottom:12px}
+.section-desc{font-size:.92rem;color:#64748b;max-width:500px;line-height:1.7;font-weight:500}
+.center{text-align:center}
+.center .section-desc{margin:0 auto}
+
+/* ===== FEATURES ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+.feat-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;transition:all .3s}
+.feat-card:hover{border-color:#99f6e4;box-shadow:0 8px 30px rgba(15,118,110,0.08);transform:translateY(-3px)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.feat-icon.teal{background:#ccfbf1;color:#0f766e}
+.feat-icon.amber{background:#fef3c7;color:#b45309}
+.feat-icon.blue{background:#dbeafe;color:#1d4ed8}
+.feat-icon.rose{background:#ffe4e6;color:#be123c}
+.feat-icon.purple{background:#ede9fe;color:#6d28d9}
+.feat-icon.emerald{background:#d1fae5;color:#047857}
+.feat-card h3{font-size:1rem;font-weight:800;color:#0f172a;margin-bottom:6px}
+.feat-card p{font-size:.82rem;color:#64748b;line-height:1.6}
+
+/* ===== 3 MODULES ===== */
+.modules{background:linear-gradient(160deg,#042f2e,#115e59);color:#fff;border-radius:24px;padding:50px 40px;margin-top:50px}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:30px}
+.mod-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px;transition:all .3s}
+.mod-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.15)}
+.mod-num{font-size:2.4rem;font-weight:900;color:#2dd4bf;line-height:1;margin-bottom:12px}
+.mod-card h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+.mod-card p{font-size:.82rem;color:#a7f3d0;line-height:1.7}
+.mod-card ul{list-style:none;margin-top:10px;font-size:.78rem;color:#99f6e4}
+.mod-card ul li{padding:4px 0;display:flex;align-items:center;gap:6px}
+.mod-card ul li::before{content:'✓';font-weight:900;color:#fbbf24;font-size:.7rem}
+
+/* ===== REQUIREMENTS ===== */
+.req-section{background:#fff}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px}
+.req-col h3{font-size:1rem;font-weight:800;color:#0f172a;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.req-list{list-style:none}
+.req-list li{padding:12px 16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:8px;font-size:.85rem;font-weight:600;color:#334155;display:flex;align-items:flex-start;gap:10px;transition:all .2s}
+.req-list li:hover{border-color:#99f6e4;background:#f0fdfa}
+.req-list li .num{width:24px;height:24px;border-radius:8px;background:#0d9488;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.req-list li .txt{flex:1}
+.req-list li .txt span{display:block;font-size:.72rem;color:#64748b;font-weight:500;margin-top:3px}
+
+/* ===== PRICING / FREE ===== */
+.free-section{background:linear-gradient(160deg,#fffbeb,#f0fdfa)}
+.free-card{max-width:500px;margin:30px auto 0;background:#fff;border:2px solid #14b8a6;border-radius:20px;padding:40px;text-align:center;box-shadow:0 12px 40px rgba(15,118,110,0.08)}
+.free-price{font-size:3rem;font-weight:900;color:#0f766e;margin:10px 0}
+.free-price .slash{font-size:1rem;color:#94a3b8;font-weight:600;text-decoration:line-through;display:block;margin-bottom:4px}
+.free-includes{list-style:none;text-align:left;margin:20px 0;font-size:.85rem;color:#334155}
+.free-includes li{padding:8px 0;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:8px;font-weight:600}
+.free-includes li::before{content:'✅';font-size:.8rem}
+.btn-free{display:inline-block;padding:16px 40px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:14px;font-weight:800;font-size:1rem;margin-top:10px;transition:all .25s}
+.btn-free:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(15,118,110,0.25)}
+
+/* ===== HOW IT WORKS ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px;counter-reset:step}
+.step{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;text-align:center;position:relative;transition:all .3s}
+.step:hover{border-color:#99f6e4;box-shadow:0 6px 20px rgba(15,118,110,0.06)}
+.step::before{counter-increment:step;content:counter(step);width:36px;height:36px;border-radius:50%;background:#0d9488;color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.step h4{font-size:.9rem;font-weight:800;color:#0f172a;margin-bottom:6px}
+.step p{font-size:.78rem;color:#64748b;line-height:1.5}
+
+/* ===== FOOTER ===== */
+.footer{background:#042f2e;color:#fff;padding:50px 24px;text-align:center}
+.footer-brand{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+.footer p{font-size:.8rem;color:#5eead4;max-width:400px;margin:0 auto;line-height:1.6}
+.footer-copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:.7rem;color:#64748b}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .req-grid{grid-template-columns:1fr}
+  .modules{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><span>🕌</span> Masjid Digital</div>
+    <div class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#modul">Modul</a>
+      <a href="#kebutuhan">Kebutuhan</a>
+      <a href="#gratis">Harga</a>
+      <a href="#cara">Cara Mendapatkan</a>
+    </div>
+    <a href="#gratis" class="nav-cta">Dapatkan Gratis →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎁 100% GRATIS — OPEN SOURCE</div>
+  <h1>Sistem Informasi Masjid <em>All-in-One</em></h1>
+  <p>Website profil, TV Display digital, dan panel admin untuk masjid Anda. Semuanya gratis, modern, dan siap pakai.</p>
+  <div class="hero-btns">
+    <a href="#gratis" class="btn-hero btn-primary">🚀 Dapatkan Sekarang</a>
+    <a href="https://demo-masjid.dev-app-tes.cloud" target="_blank" class="btn-hero btn-outline">👁️ Lihat Demo</a>
+  </div>
+  <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur">
+  <div class="container center">
+    <div class="section-tag">Fitur Unggulan</div>
+    <div class="section-title">Semua yang Masjid Anda Butuhkan</div>
+    <div class="section-desc">Sistem lengkap yang menggantikan papan pengumuman manual, spanduk keuangan, dan jadwal sholat kertas.</div>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon teal">🕐</div>
+        <h3>Jadwal Sholat Realtime</h3>
+        <p>Menampilkan jadwal 5 waktu sholat dengan hitung mundur otomatis ke waktu sholat berikutnya.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon amber">🔔</div>
+        <h3>Alarm Adzan & Iqamah</h3>
+        <p>Saat masuk waktu sholat, layar TV otomatis berubah menjadi fullscreen alarm dengan countdown iqamah.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon blue">💰</div>
+        <h3>Transparansi Keuangan</h3>
+        <p>Laporan pemasukan & pengeluaran ditampilkan transparan di TV dan website. Jamaah bisa melihat kapan saja.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon rose">📢</div>
+        <h3>Pengumuman & Kegiatan</h3>
+        <p>Buat pengumuman dari admin panel, otomatis tampil di TV dan website. Bisa disertai gambar.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon purple">📖</div>
+        <h3>Ayat Al-Quran & Hadits</h3>
+        <p>Rotasi otomatis ayat-ayat Al-Quran dan Hadits pilihan ditampilkan di layar TV masjid.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon emerald">❤️</div>
+        <h3>Channel Donasi</h3>
+        <p>Tampilkan nomor rekening, QRIS, dan e-wallet untuk memudahkan jamaah berinfaq dan bersedekah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 MODUL -->
+<section id="modul" style="background:#f8fafc">
+  <div class="container">
+    <div class="center">
+      <div class="section-tag">3 Modul Utama</div>
+      <div class="section-title">Satu Aplikasi, Tiga Kegunaan</div>
+    </div>
+    <div class="modules">
+      <div class="mod-grid">
+        <div class="mod-card">
+          <div class="mod-num">01</div>
+          <h3>📺 TV Display</h3>
+          <p>Dirancang khusus untuk layar TV 1920×1080 di dalam masjid.</p>
+          <ul>
+            <li>Jam digital + kalender Hijriyah</li>
+            <li>Countdown sholat berikutnya</li>
+            <li>Rotasi slide otomatis</li>
+            <li>Alarm fullscreen saat adzan</li>
+            <li>Ayat Al-Quran berputar</li>
+            <li>Running text berjalan</li>
+          </ul>
+        </div>
+        <div class="mod-card">
+          <div class="mod-num">02</div>
+          <h3>🌐 Website Masjid</h3>
+          <p>Landing page profesional yang bisa diakses jamaah dari HP.</p>
+          <ul>
+            <li>Profil & alamat masjid</li>
+            <li>Jadwal sholat hari ini</li>
+            <li>Transparansi keuangan</li>
+            <li>Rekening donasi / QRIS</li>
+            <li>Pengumuman & kegiatan</li>
+            <li>Struktur pengurus DKM</li>
+          </ul>
+        </div>
+        <div class="mod-card">
+          <div class="mod-num">03</div>
+          <h3>⚙️ Admin Panel</h3>
+          <p>Dashboard manajemen yang mudah digunakan oleh siapa saja.</p>
+          <ul>
+            <li>Kelola jadwal sholat</li>
+            <li>Kelola keuangan</li>
+            <li>Kelola pengumuman</li>
+            <li>Kelola khutbah Jum'at</li>
+            <li>Kelola rekening donasi</li>
+            <li>Pengaturan profil masjid</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEBUTUHAN -->
+<section id="kebutuhan" class="req-section">
+  <div class="container">
+    <div class="center">
+      <div class="section-tag">Persiapan</div>
+      <div class="section-title">Apa yang Perlu Anda Siapkan?</div>
+      <div class="section-desc">Untuk bisa menggunakan sistem ini, masjid Anda hanya perlu menyiapkan beberapa hal berikut:</div>
+    </div>
+    <div class="req-grid">
+      <div class="req-col">
+        <h3>🖥️ Untuk TV Display</h3>
+        <ul class="req-list">
+          <li>
+            <div class="num">1</div>
+            <div class="txt">TV LED / Monitor<span>Ukuran minimal 32 inch. Bisa Smart TV atau TV biasa.</span></div>
+          </li>
+          <li>
+            <div class="num">2</div>
+            <div class="txt">Mini PC / Android TV Box<span>Contoh: Stick TV, Mi Box, atau PC mini murah apapun yang bisa membuka browser.</span></div>
+          </li>
+          <li>
+            <div class="num">3</div>
+            <div class="txt">Koneksi Internet (WiFi)<span>Untuk mengambil data jadwal sholat dan pengumuman secara realtime.</span></div>
+          </li>
+          <li>
+            <div class="num">4</div>
+            <div class="txt">Kabel HDMI<span>Untuk menghubungkan Mini PC/Android Box ke TV.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="req-col">
+        <h3>🌐 Untuk Website & Admin</h3>
+        <ul class="req-list">
+          <li>
+            <div class="num">1</div>
+            <div class="txt">Hosting / VPS<span>Hosting PHP (minimal PHP 8.2) + MySQL. Bisa shared hosting atau VPS. Harga mulai Rp 15.000/bulan.</span></div>
+          </li>
+          <li>
+            <div class="num">2</div>
+            <div class="txt">Domain (Opsional)<span>Contoh: masjid-baiturrahman.com — bisa juga menggunakan subdomain gratis dari hosting.</span></div>
+          </li>
+          <li>
+            <div class="num">3</div>
+            <div class="txt">SSL Certificate<span>Gratis dari Let's Encrypt. Biasanya sudah disediakan oleh hosting. Agar website bisa diakses via HTTPS.</span></div>
+          </li>
+          <li>
+            <div class="num">4</div>
+            <div class="txt">Logo & Data Masjid<span>Nama masjid, alamat, jadwal sholat, nomor rekening donasi, dan foto pengurus (opsional).</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRATIS -->
+<section id="gratis" class="free-section">
+  <div class="container center">
+    <div class="section-tag">Harga</div>
+    <div class="section-title">Gratis Selamanya. Tanpa Syarat.</div>
+    <div class="section-desc" style="margin:0 auto">Kami tidak memungut biaya sepeser pun. Aplikasi ini adalah amal jariyah yang kami wakafkan untuk seluruh masjid.</div>
+
+    <div class="free-card">
+      <div class="free-price">
+        <span class="slash">Rp 5.000.000</span>
+        Rp 0
+      </div>
+      <div style="font-size:.75rem;color:#64748b;font-weight:600">Gratis selamanya, tanpa biaya langganan</div>
+      <ul class="free-includes">
+        <li>TV Display Digital Signage (Fullscreen)</li>
+        <li>Website Landing Page Masjid</li>
+        <li>Admin Panel Lengkap</li>
+        <li>Modul Jadwal Sholat + Countdown</li>
+        <li>Modul Keuangan Transparan</li>
+        <li>Modul Pengumuman & Kegiatan</li>
+        <li>Modul Donasi (Rekening + QRIS)</li>
+        <li>Modul Khutbah Jum'at</li>
+        <li>Modul Struktur DKM & Imam</li>
+        <li>Rotasi Ayat Al-Quran & Hadits</li>
+        <li>Source code terbuka (Open Source)</li>
+        <li>Update gratis selamanya</li>
+      </ul>
+      <a href="https://wa.me/628xxxxxxxxxx?text=Assalamu'alaikum%2C%20saya%20tertarik%20menggunakan%20aplikasi%20Masjid%20Digital%20Dashboard%20untuk%20masjid%20kami." class="btn-free">💬 Hubungi via WhatsApp</a>
+      <div style="font-size:.7rem;color:#94a3b8;margin-top:12px;font-weight:500">Atau unduh langsung dari GitHub (segera tersedia)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA MENDAPATKAN -->
+<section id="cara" style="background:#fff">
+  <div class="container center">
+    <div class="section-tag">Cara Mendapatkan</div>
+    <div class="section-title">4 Langkah Mudah</div>
+    <div class="section-desc" style="margin:0 auto">Proses dari awal sampai TV masjid menyala hanya membutuhkan waktu kurang dari 1 hari.</div>
+
+    <div class="steps">
+      <div class="step">
+        <h4>Hubungi Kami</h4>
+        <p>Kirim pesan via WhatsApp atau ambil source code dari GitHub.</p>
+      </div>
+      <div class="step">
+        <h4>Siapkan Hosting</h4>
+        <p>Beli hosting murah (mulai Rp 15rb/bln). Kami bantu instalasi jika diperlukan.</p>
+      </div>
+      <div class="step">
+        <h4>Isi Data Masjid</h4>
+        <p>Login ke admin panel, masukkan nama masjid, jadwal sholat, rekening, dll.</p>
+      </div>
+      <div class="step">
+        <h4>Nyalakan TV!</h4>
+        <p>Buka alamat website/tv di browser TV. Tekan F11. Selesai!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">🕌 Masjid Digital Dashboard</div>
+  <p>Dikembangkan dengan ❤️ sebagai amal jariyah.<br>Semoga bermanfaat untuk kemakmuran masjid di seluruh Indonesia.</p>
+  <div class="footer-copy">&copy; 2025 Masjid Digital Dashboard — Open Source &amp; Free Forever</div>
+</footer>
+
+</body>
+</html>
